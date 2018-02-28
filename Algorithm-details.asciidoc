@@ -1,0 +1,52 @@
+On this page, we would explain some calculations done on the code to some the problem proposed.
+
+# Get the number of rows or columns of the matrix when we don't know the size of the matrix that it comes from.
+First of all, Size of the matrix understood as the number of rows or columns, that are the same, have some particular calculus to get it, from the vector.
+
+The size was calculated by using this expression: 
+
+(-1+sqrt(1+8*vector_length))/2 [1]
+
+If we think in a symmetric matrix, particularly on the upper triangle, we have on the first row, n elements. On the second, n-1, on the third, n-2... until the end, that we only have one element. If we use an arithmetic progression we can get the sum of all the elements, that is (n+1)*(n/2). So we have this expression:
+
+e =  (n+1)*(n/2); e is the number of elements. [2]
+
+If we isolate n, we have the "Size" of the matrix. If we do that, we get:
+
+n^2 + n - 2*e = 0 [3]
+
+If we resolve the equation and we get just the positive n solution, we have the number of rows or columns of our matrix. This is used when we don't know the size of the matrix given at the beginning, for instance, when SymMat is constructed by using a vector.
+
+# Get the corresponding m(i,j) from the vector attribute.
+We have this equation to get this: 
+
+(2*matrix_size-(i-1))*i/2+(j-i) [4]
+
+matrix_size is the number of cols or rows.
+Where i is the row number and j the col number or vice-versa (depending if i<=j or i>j).
+
+To get this equation, we do:
+If we think in our matrix as a vector, we have something like this (example with a 4x4 matrix; the numbers are positions of the vector):
+
+0 1 2 3
+
+_ 4 5 6
+
+_ _ 7 8
+
+_ _ _ 9
+
+The next n value is matrix_size.
+The first-row first position is 0, the second-row first position is 3 and the third-row first position is 5. In our algorithm, we need this numbers, because we can iterate by this rows, but only if we know this numbers. To get the first position, we do 0, to the second n=>4, to the third, we do n+(n-1)=>7, to the third, we do n+(n-1)+(n-2)=>9. To get the sum on the i row, we do and arithmetic progression again:
+
+n+(n-(i-1)) *(i/2) = (2*n-(i-1))*i/2 [5]
+
+And if we add to the end the column, that is got by j-i (we don't iterate over lower triangle of the matrix), we get:
+
+(2*n-(i-1))*i/2+(j-i) [6]
+
+That is the equation we are looking for that is 4.
+
+If it not enough clear, please email me to josee.loren[at]gmail.com
+
+
